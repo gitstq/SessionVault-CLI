@@ -1,0 +1,230 @@
+# SessionVault-CLI 默认配置文件
+# 用户配置将覆盖此文件的设置
+
+version: "1.0.0"
+
+storage:
+  data_dir: null  # null 表示使用默认目录
+  index_file: "index.json"
+  sessions_dir: "sessions"
+  auto_save: true
+  max_backup: 10
+
+capture:
+  enabled: true
+  auto_detect_agents: true
+  agents:
+    - claude
+    - aider
+    - codex
+    - gpt
+    - copilot
+    - cursor
+  session_timeout: 300  # 5分钟无活动视为新会话
+  max_message_size: 1048576  # 1MB
+
+tagging:
+  enabled: true
+  auto_tag: true
+  default_tags:
+    - session
+  rules:
+    - name: "Bug Fix"
+      tags:
+        - bugfix
+        - debug
+      keywords:
+        - bug
+        - fix
+        - error
+        - exception
+        - crash
+        - broken
+        - "not working"
+      patterns:
+        - "fix(ed|ing)?\\s*[:\\-]?"
+        - "bug\\s*[:\\-]?"
+        - "error\\s*[:\\-]?"
+
+    - name: "Refactor"
+      tags:
+        - refactor
+        - cleanup
+      keywords:
+        - refactor
+        - rewrite
+        - "clean up"
+        - simplify
+        - optimize
+        - restructure
+      patterns:
+        - "refactor(ing|ed)?\\s*[:\\-]?"
+
+    - name: "Feature"
+      tags:
+        - feature
+        - implement
+      keywords:
+        - feature
+        - implement
+        - add
+        - create
+        - build
+        - develop
+      patterns:
+        - "implement(ing|ed)?\\s*[:\\-]?"
+        - "feature\\s*[:\\-]?"
+
+    - name: "Learning"
+      tags:
+        - learning
+        - tutorial
+      keywords:
+        - learn
+        - tutorial
+        - "how to"
+        - explain
+        - understand
+        - guide
+      patterns:
+        - "how\\s+(do|can|to)"
+        - "explain\\s+(me|this)?"
+
+    - name: "Database"
+      tags:
+        - database
+        - sql
+        - db
+      keywords:
+        - database
+        - sql
+        - query
+        - table
+        - schema
+        - migration
+        - postgres
+        - mysql
+        - sqlite
+      patterns:
+        - "(select|insert|update|delete|create|drop|alter)\\s+"
+
+    - name: "API"
+      tags:
+        - api
+        - http
+        - rest
+      keywords:
+        - api
+        - endpoint
+        - request
+        - response
+        - json
+        - http
+        - rest
+        - graphql
+      patterns:
+        - "(get|post|put|delete|patch)\\s+/"
+
+    - name: "Testing"
+      tags:
+        - testing
+        - test
+      keywords:
+        - test
+        - testing
+        - pytest
+        - unittest
+        - mock
+        - assert
+        - coverage
+      patterns:
+        - "test_"
+        - "_test\\.py$"
+
+    - name: "Deployment"
+      tags:
+        - deploy
+        - devops
+        - ci/cd
+      keywords:
+        - deploy
+        - docker
+        - kubernetes
+        - k8s
+        - pipeline
+        - ci/cd
+        - "github actions"
+        - aws
+      patterns:
+        - "docker"
+        - "k8s"
+        - "kubernetes"
+
+    - name: "Security"
+      tags:
+        - security
+        - auth
+      keywords:
+        - security
+        - auth
+        - authentication
+        - authorization
+        - jwt
+        - oauth
+        - password
+        - encrypt
+      patterns:
+        - "auth(entication|orization)?"
+
+    - name: "Performance"
+      tags:
+        - performance
+        - optimization
+      keywords:
+        - performance
+        - optimize
+        - speed
+        - slow
+        - fast
+        - cache
+        - memory
+        - cpu
+      patterns:
+        - "optimiz(e|ation)"
+
+extraction:
+  enabled: true
+  extract_code: true
+  extract_commands: true
+  extract_urls: true
+  min_code_lines: 2
+  max_summary_length: 500
+
+search:
+  default_limit: 20
+  fuzzy_threshold: 0.6
+  highlight_matches: true
+
+export:
+  default_format: markdown
+  include_metadata: true
+  include_tags: true
+  include_summary: true
+
+tui:
+  theme: dark
+  show_preview: true
+  preview_lines: 10
+  key_bindings:
+    quit: ["q", "Q", "ESC"]
+    up: ["UP", "k"]
+    down: ["DOWN", "j"]
+    left: ["LEFT", "h"]
+    right: ["RIGHT", "l"]
+    select: ["ENTER", " "]
+    search: ["/"]
+    filter: ["f"]
+    export: ["e"]
+    delete: ["d"]
+    tag: ["t"]
+    help: ["?"]
